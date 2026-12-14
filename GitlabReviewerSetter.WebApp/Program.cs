@@ -44,6 +44,8 @@ var app = builder.Build();
 
 app.UseHttpLogging();
 
+app.MapGet("/", () => "GitLab Reviewer Setter");
+
 app.MapPost("gitlab-webhook/set-reviewers", async ([FromBody]MrEvent e, [FromQuery] long? teamGroupId, HttpRequest request, Channel<SetReviewersData> ch, IConfiguration config) =>
 {
     var secret = config.GetValue<string>("GitLabOptions:Secret");
