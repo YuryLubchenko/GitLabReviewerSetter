@@ -1,0 +1,44 @@
+﻿services:
+  gitlab:
+    image: gitlab/gitlab-ee:latest
+    container_name: gitlab
+    hostname: gitlab.local
+    restart: unless-stopped
+    shm_size: 256m
+    ports:
+      - "8929:8929"    # web
+      - "2224:22"      # ssh
+    environment:
+      GITLAB_OMNIBUS_CONFIG: |
+        external_url 'http://localhost:8929'
+        gitlab_rails['gitlab_shell_ssh_port'] = 2224
+        gitlab_rails['initial_root_password'] = 'ChangeMe-12345!'
+    volumes:
+      - ./data/gitlab/config:/etc/gitlab
+      - ./data/gitlab/logs:/var/log/gitlab
+      - ./data/gitlab/data:/var/opt/gitlab
+  redis:
+    image: redis:latest
+    container_name: redis
+    restart: unless-stopped
+    command: [ "redis-server", "--appendonly", "yes" ]
+    ports:
+      - "6379:6379"
+    volumes:
+      - ./data/redis/data:/data
+    healthcheck:
+      test: [ "CMD", "redis-cli", "ping" ]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+  reviewer_setter:
+    build: .
+    container_name: reviewer_setter
+    restart: unless-stopped
+    ports:
+      - "5023:8080"
+    environment:
+      ConnectionStrings__Redis: redis:6379
+    depends_on:
+      redis:
+        condition: service_healthy

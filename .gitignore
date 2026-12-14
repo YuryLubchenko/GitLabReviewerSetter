@@ -1,0 +1,74 @@
+# ---------- Build output ----------
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+publish/
+artifacts/
+*.nupkg
+*.snupkg
+
+# ---------- IDEs and editors ----------
+# Rider / JetBrains
+.idea/
+*.sln.iml
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+# VS Code
+.vscode/
+
+# ---------- Tests and coverage ----------
+TestResults/
+[Tt]est[Rr]esult*/
+coverage/
+*.coverage
+*.coveragexml
+coverage*.json
+coverage*.xml
+*.trx
+
+# ---------- Logs and diagnostics ----------
+*.log
+logs/
+*.dmp
+*.mdmp
+
+# ---------- OS files ----------
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ---------- Secrets and local configuration ----------
+.env
+.env.*
+!.env.example
+appsettings.Development.json
+appsettings.Local.json
+appsettings.*.local.json
+secrets.json
+*.pfx
+*.p12
+*.pem
+*.key
+
+# ---------- Local Docker volumes (GitLab sandbox, Redis) ----------
+gitlab/
+redis/data/
+# Keep this scoped: if your compose files live in the project folder and
+# "gitlab/" matches something you DO want to commit, narrow it, e.g.
+#   gitlab/config/
+#   gitlab/data/
+#   gitlab/logs/
+
+# ---------- Misc ----------
+*.swp
+*.tmp
+.vs-bin/
+
+# ---------- Data -----------
+
+data/
