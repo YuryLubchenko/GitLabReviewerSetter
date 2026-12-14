@@ -6,3 +6,5 @@
 *.user
 Dockerfile
 docker-compose*.yml
+
+data/
